@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 Studio — أعمال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، واثق، ستريت وير فاخر — قليل الكلام، الصورة تتكلم.
+   IDEA: كتالوج مجموعة (لوك بوك) مع بطاقة القطعة المعلّقة وصف النقاط "05......." كتوقيع.
+   PICTURE: التيشيرت الوردي المغسول على غطاء السيارة يملأ الشاشة الأولى، ثم شبكة القطع.
+   COLOUR+TYPE: أسود فحمي / رمادي مغسول / وردي مغبّر (Dusty Rose) كلكنة وحيدة. Alexandria بأوزان ثقيلة للعناوين.
+   LAYOUT: غلاف كامل العرض، شريط فلاتر، شبكة غير متساوية، قسم الخدمات، تواصل، تذييل. عرض مكبّر للصور. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e6e3,#0e0e0e);--bg2:light-dark(#d9d7d3,#171716);--ink:light-dark(#121212,#ecebe7);
+--mute:light-dark(#5b5a57,#9a9894);--line:light-dark(#c3c1bc,#2a2a28);--rose:light-dark(#8a4f5a,#c08a93);--card:light-dark(#f2f1ee,#151514)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.dots{display:inline-flex;gap:6px;align-items:center;direction:ltr}
+.dots i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
+.dots i:nth-child(n+3){width:6px;height:6px}.dots i:nth-child(n+5){width:4px;height:4px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:22px;text-decoration:none;direction:ltr;display:flex;align-items:center;gap:10px}
+.logo .dots{color:var(--rose)}
+nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(86vh,780px);background:#0e0e0e;color:#f1efeb;overflow:hidden}
+.hero .pic{position:relative;overflow:hidden;order:2}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;transform:scale(1.04);animation:settle 1.6s ease-out forwards}
+.hero .wrap{align-self:end}
+@keyframes settle{to{transform:scale(1)}}
+.hero .wrap{width:100%;padding:0 max(5vw,16px) clamp(32px,6vw,72px)}
+.hero h1{font-weight:900;font-size:clamp(40px,5.4vw,80px);line-height:1;margin:0 0 14px;text-wrap:balance}
+.hero h1 span{direction:ltr;unicode-bidi:isolate}
+.hero p{max-width:56ch;margin:0;font-size:clamp(16px,1.6vw,19px);font-weight:300;color:#d7d4ce}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:600 15px Alexandria,sans-serif;text-decoration:none;border:1px solid currentColor;cursor:pointer;background:transparent;color:inherit}
+.btn.fill{background:#f1efeb;color:#111;border-color:#f1efeb}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+/* section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+h2{font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1.1;margin:0;text-wrap:balance}
+.lead{color:var(--mute);max-width:60ch;margin:10px 0 0}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 15px Alexandria,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.item{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:start;padding:0;color:inherit;font:inherit;display:flex;flex-direction:column}
+.item.w8{grid-column:span 8}.item.w12{grid-column:span 12}.item.w6{grid-column:span 6}
+.item .ph{overflow:hidden;aspect-ratio:var(--ar,4/3);background:var(--bg2)}
+.item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.item:hover img{transform:scale(1.035)}
+.tag{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.tag b{font-weight:600;font-size:17px;display:block;line-height:1.35}
+.tag small{color:var(--mute);font-size:13px}
+.tag .dots{color:var(--rose);flex:none}
+.item[hidden]{display:none}
+
+/* palette strip */
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-radius:14px;overflow:hidden}
+.sw{padding:22px 20px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;color:#f1efeb}
+.sw b{font-weight:800;font-size:clamp(16px,2vw,22px);direction:ltr;text-align:end}
+.sw small{font-size:13px;opacity:.85}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.svc div{background:var(--bg);padding:26px 22px}
+.svc h3{font-size:19px;font-weight:700;margin:14px 0 6px}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.svc .dots{color:var(--rose)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.about p{font-size:17px;max-width:60ch}
+.facts{display:flex;gap:clamp(20px,4vw,48px);flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:22px;font-weight:800}.facts span{color:var(--mute);font-size:14px}
+
+/* contact */
+.contact{background:#111;color:#ecebe7;border-radius:18px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .contact{background:#1b1918}}
+:root[data-theme=dark] .contact{background:#1b1918}
+.contact h2{color:#f1efeb}.contact .lead{color:#a9a6a0}
+.links{display:grid;gap:10px;align-content:start}
+.links a,.links div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 20px;border:1px solid #34322f;border-radius:12px;text-decoration:none}
+.links a:hover{border-color:#c08a93}
+.links span:last-child{direction:ltr;color:#c8c4bd;font-size:15px}
+.note{font-size:13px;color:#8b8882;margin-top:14px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .dots{color:var(--rose)}
+
+/* lightbox */
+dialog{border:0;padding:0;background:rgba(6,6,6,.96);color:#eee;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+.lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.lb header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:12px}
+.lb figure{margin:0;display:grid;place-items:center;padding:0 12px;min-height:0}
+.lb figure img{max-height:100%;max-width:100%;object-fit:contain;border-radius:6px}
+.lb .ctrl{display:flex;justify-content:center;gap:12px;padding:14px}
+.ib{width:48px;height:48px;border-radius:50%;border:1px solid #444;background:transparent;color:#eee;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.ib:hover{border-color:#c08a93}
+.lb h4{margin:0;font-weight:600;font-size:17px}.lb p{margin:0;color:#aaa;font-size:14px}
+
+@media(max-width:900px){.item.w12{grid-column:span 12}.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .pic{order:0;aspect-ratio:16/10}.hero .wrap{padding-top:28px}.item,.item.w8,.item.w6{grid-column:span 6}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.contact{grid-template-columns:minmax(0,1fr)}.about img{aspect-ratio:4/3;max-height:420px}}
+@media(max-width:600px){.item,.item.w8,.item.w6{grid-column:span 12}.svc{grid-template-columns:minmax(0,1fr)}.swatches{grid-template-columns:minmax(0,1fr)}.sw{min-height:84px}nav ul{gap:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">05 <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+  <ul>
+    <li><a href="#work">الأعمال</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#about">عنّي</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="pic"><img src="img/tee-rose.webp" alt="تيشيرت راغلان مغسول بلون وردي مغبّر بخطوط سوداء، موضوع على غطاء سيارة سوداء مطفية"></div>
+  <div class="wrap">
+    <h1>تصاميم ملابس <span>بلا ضجيج</span></h1>
+    <p>مصمم أزياء ستريت وير: قطع مغسولة، تفاصيل تطريز وطباعة، وحملات إطلاق كاملة من الفكرة إلى صورة المنتج.</p>
+    <div class="row">
+      <a class="btn fill" href="#work">شاهد الأعمال</a>
+      <a class="btn" href="#contact">اطلب تصميماً</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>مختارات من الأعمال</h2>
+        <p class="lead">قطع من مجموعة 05 وحملات لعلامات أخرى. اضغط على أي عمل لعرضه كاملاً.</p>
+      </div>
+      <div class="filters" role="group" aria-label="تصفية الأعمال" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <div class="swatches" aria-label="ألوان المجموعة">
+      <div class="sw" style="background:#7a5a5e"><small>وردي مغبّر</small><b>Dusty Rose</b></div>
+      <div class="sw" style="background:#232323"><small>أسود فحمي</small><b>Jet Black</b></div>
+      <div class="sw" style="background:#6e6862"><small>رمادي مغسول</small><b>Washed Taupe</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><h2>ماذا أصمم</h2><p class="lead">من رسم القطعة حتى صورة الإطلاق، بملفات جاهزة للمصنع والمطبعة.</p></div></div>
+    <div class="svc">
+      <div><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h3>تصميم القطع</h3><p>تيشيرتات وبولو وهوديز: القصّة، الخياطات، السحّابات والتشطيب المغسول.</p></div>
+      <div><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>جرافيك وطباعة</h3><p>رسومات الظهر والشعارات بملفات شفافة بدقة 300 DPI جاهزة للطباعة أو التطريز.</p></div>
+      <div><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>موك أب واقعي</h3><p>عرض أمامي وخلفي مع لقطات تفاصيل الياقة والتطريز والحواف.</p></div>
+      <div><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><h3>حملات الإطلاق</h3><p>بوسترات الإصدارات، صور اللوك بوك، ومحتوى السوشيال ميديا.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" style="background:var(--bg2)">
+  <div class="wrap about">
+    <img src="img/polo-busstop.webp" alt="بولو رمادي بسحّاب ورسمة رجل بمعطف أخضر ينتظر عند موقف حافلة على شاطئ" loading="lazy">
+    <div>
+      <h2>عنّي</h2>
+      <p>أصمم ملابس تُلبس كل يوم لكنها لا تشبه غيرها. أبدأ من التفصيلة الصغيرة: صف نقاط على الكمّ، ملصق صغير عند الحافة، خياطة تمشي على الجسم، ثم أبني حولها القطعة والحملة كاملة.</p>
+      <p>أعمل مع العلامات الناشئة ومتاجر الملابس على مجموعات محدودة، وأسلّم كل شيء جاهزاً للتنفيذ.</p>
+      <div class="facts">
+        <div><b>تيشيرت · بولو</b><span>قطع مغسولة بقصّة واسعة</span></div>
+        <div><b>تطريز · طباعة</b><span>شعارات ورسومات ظهر</span></div>
+        <div><b>لوك بوك</b><span>حملات إطلاق كاملة</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>لنصمم مجموعتك القادمة</h2>
+      <p class="lead">أرسل فكرتك أو مرجعاً تحبه، وأرد عليك بتصور أولي وجدول زمني.</p>
+    </div>
+    <div>
+      <div class="links">
+        <a href="https://instagram.com/" rel="noopener"><span>إنستغرام</span><span>@05.studio</span></a>
+        <a href="https://wa.me/" rel="noopener"><span>واتساب</span><span>+000 000 0000</span></a>
+        <div><span>البريد</span><span>hello@05studio.com</span></div>
+      </div>
+      <p class="note">الاسم وروابط التواصل مؤقتة، تُستبدل ببياناتك.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 05 Studio</span>
+  <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</footer>
+
+<dialog id="lb" aria-label="عرض العمل">
+  <div class="lb">
+    <header><div><h4 id="lbT"></h4><p id="lbS"></p></div><button class="ib" id="lbX" aria-label="إغلاق">✕</button></header>
+    <figure><img id="lbI" alt=""></figure>
+    <div class="ctrl"><button class="ib" id="lbN" aria-label="التالي">→</button><button class="ib" id="lbP" aria-label="السابق">←</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+const works=[
+ {src:'img/new-era.webp',t:'THE NEW ERA — بوستر إطلاق',s:'إعلان إصدار محدود لمجموعة 05 بثلاثة ألوان',c:'campaign',w:'w6',ar:'4/5'},
+ {src:'img/polo-black.webp',t:'بولو سحّاب — أسود',s:'رسمة ظهر بخطوط هندسية، شعار مطرّز ونقاط على الأكمام',c:'polo',w:'w6',ar:'4/5'},
+ {src:'img/eidos.webp',t:'EIDOS — حملة الألوان',s:'لقطة لوك بوك تعرض ثلاثة ألوان للقطعة',c:'campaign',w:'',ar:'3/4'},
+ {src:'img/polo-charcoal.webp',t:'بولو سحّاب — فحمي مغسول',s:'نسخة بنسيج محفور ولقطات تفاصيل الياقة والتطريز',c:'polo',w:'w8',ar:'4/3'},
+ {src:'img/polo-busstop.webp',t:'بولو «Bus Stop Earth»',s:'رسمة ظهر ملوّنة على قماش رمادي مغسول',c:'polo',w:'w8',ar:'4/3'},
+ {src:'img/street.jpg',t:'محتوى سوشيال — ستايلنغ',s:'صورة شارع مع شخصية رقمية وواجهة مشغّل موسيقى',c:'campaign',w:'',ar:'3/4'},
+ {src:'img/tee-rose.webp',t:'تيشيرت راغلان — وردي مغبّر',s:'خياطات ظاهرة، ملصق عند الحافة ونقاط على الكم',c:'tee',w:'w12',ar:'16/9'}
+];
+const cats=[['all','الكل'],['tee','تيشيرت'],['polo','بولو'],['campaign','حملات']];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const grid=document.getElementById('grid'),fl=document.getElementById('filters');
+const dots='<span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+grid.innerHTML=works.map((w,i)=>`<button class="item ${w.w}" data-i="${i}" data-c="${w.c}" style="--ar:${w.ar}"><div class="ph"><img src="${esc(w.src)}" alt="${esc(w.t)}" loading="lazy"></div><div class="tag"><div><b>${esc(w.t)}</b><small>${esc(cats.find(c=>c[0]===w.c)[1])}</small></div>${dots}</div></button>`).join('');
+fl.innerHTML=cats.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+let cur='all';
+try{const s=localStorage.getItem('pf-filter');if(s&&cats.some(c=>c[0]===s))cur=s}catch(e){}
+const apply=()=>{fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));
+ grid.querySelectorAll('.item').forEach(it=>{it.hidden=!(cur==='all'||it.dataset.c===cur)})};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('pf-filter',cur)}catch(e){}apply()});
+apply();
+
+const lb=document.getElementById('lb'),I=document.getElementById('lbI'),T=document.getElementById('lbT'),S=document.getElementById('lbS');
+let idx=0;
+const visible=()=>[...grid.querySelectorAll('.item:not([hidden])')].map(x=>+x.dataset.i);
+const show=i=>{idx=i;const w=works[i];I.src=w.src;I.alt=w.t;T.textContent=w.t;S.textContent=w.s};
+const step=d=>{const v=visible();const p=v.indexOf(idx);show(v[(p+d+v.length)%v.length])};
+grid.addEventListener('click',e=>{const it=e.target.closest('.item');if(!it)return;show(+it.dataset.i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')});
+document.getElementById('lbX').onclick=()=>lb.close();
+document.getElementById('lbN').onclick=()=>step(1);
+document.getElementById('lbP').onclick=()=>step(-1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
+document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
+}
+</script>
+</body>
+</html>
