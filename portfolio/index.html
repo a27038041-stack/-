@@ -155,6 +155,32 @@ dialog::backdrop{background:transparent}
 #close{position:absolute;top:12px;inset-inline-end:12px;width:48px;height:48px;border-radius:50%;border:0;background:rgb(255 255 255/.1);font-size:22px}
 @media(max-width:600px){.lb-img{padding:56px 10px 10px}.lb-btn{top:auto;bottom:14px;translate:none}}
 
+
+/* extra motion */
+h1 .cut{transition:translate .35s cubic-bezier(.2,1.6,.4,1),scale .35s}
+h1 .cut:hover{translate:0 -12px;scale:1.08}
+h1 .cut{animation:drop .9s cubic-bezier(.2,1.4,.4,1) both,sway 3.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*90ms + 150ms),calc(var(--i)*-.7s)}
+@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
+.stage figure{animation:float 7s ease-in-out infinite,deal .9s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--d),var(--dd,.2s)}
+.stage .f2{--dd:.35s}.stage .f3{--dd:.5s}.stage .f4{--dd:.65s}
+@keyframes deal{from{scale:.4;opacity:0}}
+.btn [aria-hidden]{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 4px}}
+.work:hover{transform:translateY(-8px) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.dgrid.on .bar i{animation:grow 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0}}
+h2.ul{position:relative;display:inline-block}
+h2.ul::after{content:"";position:absolute;inset-inline:0;bottom:-14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C30 2 50 13 80 7 S140 2 198 8' fill='none' stroke='%23ff8fab' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:var(--o,right)}
+html[dir=ltr] h2.ul::after{--o:left}
+@supports(animation-timeline:view()){
+  .work{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  .dgrid article{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  @keyframes enter{from{translate:0 70px;rotate:var(--t0,-2deg);scale:.94;opacity:.15}}
+  .portrait img{scale:1.15;animation:par linear both;animation-timeline:view()}
+  @keyframes par{from{translate:0 -6%}to{translate:0 6%}}
+  h2.ul::after{animation:draw linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
+  @keyframes draw{from{transform:scaleX(0)}}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -194,7 +220,7 @@ dialog::backdrop{background:transparent}
 <section id="work" class="band wrap">
   <div class="head">
     <div>
-      <h2><span lang="ar">مختارات من أعمالي</span><span lang="en">Selected work</span></h2>
+      <h2 class="ul"><span lang="ar">مختارات من أعمالي</span><span lang="en">Selected work</span></h2>
       <p><span lang="ar">اضغط على أي عمل لعرضه بالحجم الكامل، واستخدم الأسهم للتنقّل.</span><span lang="en">Open any piece full screen and use the arrow keys to move between them.</span></p>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter"></div>
@@ -204,7 +230,7 @@ dialog::backdrop{background:transparent}
 
 <section class="band disc">
   <div class="wrap">
-    <h2><span lang="ar">أربعة أساليب، صوت واحد</span><span lang="en">Four disciplines, one voice</span></h2>
+    <h2 class="ul"><span lang="ar">أربعة أساليب، صوت واحد</span><span lang="en">Four disciplines, one voice</span></h2>
     <div class="dgrid" id="dgrid"></div>
   </div>
 </section>
@@ -212,7 +238,7 @@ dialog::backdrop{background:transparent}
 <section id="about" class="band wrap about">
   <div class="portrait"><img src="img/w3930-l.webp" alt="Life Is Art collage"><span class="tag"><span lang="ar">الحياة فن</span><span lang="en">Life is art</span></span></div>
   <div>
-    <h2><span lang="ar">عنّي</span><span lang="en">About me</span></h2>
+    <h2 class="ul"><span lang="ar">عنّي</span><span lang="en">About me</span></h2>
     <p><span lang="ar">أبدأ كل عمل بفكرة أو شعور، ثم أختار الأداة التي تخدمه: قلم الرصاص والألوان للمشاعر الإنسانية القريبة، والكولاج لدمج الصورة بالحرف والملمس، والرسم المتجهي للأشكال النظيفة والشعارات، والفوتوشوب لصناعة مشاهد لا توجد إلا في الخيال.</span><span lang="en">Every piece starts from an idea or a feeling, then I pick the tool that serves it: pencil and colour for close human emotion, collage to fuse image, type and texture, vector for clean shapes and marks, and Photoshop for scenes that only exist in the imagination.</span></p>
     <ul class="tools">
       <li>Adobe Photoshop</li>
@@ -292,7 +318,7 @@ function render(){
   html.lang=L;html.dir=L==='ar'?'rtl':'ltr';
     const count=k=>works.filter(x=>k==='all'||x.k===k).length;
   chips.innerHTML=[['all',{ar:'الكل',en:'All'}],...Object.entries(cats)].map(([k,o])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===filter}">${o[L]}<sup>${count(k)}</sup></button>`).join('');
-  grid.innerHTML=works.map((x,i)=>`<figure class="work${filter!=='all'&&x.k!==filter?' hide':''}" style="--i:${i};--tilt:${i%2?1:-1}deg"><img src="img/${x.id}-s.webp" alt="${x[L]}" loading="lazy" width="${x.w}" height="${x.h}"><figcaption><h3>${x[L]}</h3><small>${cats[x.k][L]}</small></figcaption><button type="button" data-i="${i}" aria-label="${x[L]}"></button></figure>`).join('');
+  grid.innerHTML=works.map((x,i)=>`<figure class="work${filter!=='all'&&x.k!==filter?' hide':''}" style="--i:${i};--tilt:${i%2?1:-1}deg;--t0:${i%2?3:-3}deg"><img src="img/${x.id}-s.webp" alt="${x[L]}" loading="lazy" width="${x.w}" height="${x.h}"><figcaption><h3>${x[L]}</h3><small>${cats[x.k][L]}</small></figcaption><button type="button" data-i="${i}" aria-label="${x[L]}"></button></figure>`).join('');
   dgrid.innerHTML=Object.values(cats).map(o=>{const n=works.filter(x=>cats[x.k]===o).length;return `<article style="--c:${o.c}"><div class="n">${String(n).padStart(2,'0')}</div><h3>${o[L]}</h3><p>${L==='ar'?o.dar:o.den}</p><div class="bar"><i style="--w:${n/works.length*100}%"></i></div></article>`}).join('');
   document.title=L==='ar'?'بورتفوليو يوشي':'Yoshi portfolio';
 }
@@ -325,6 +351,15 @@ lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Ma
 const prog=document.getElementById('prog');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
 
+/* card tilt */
+grid.addEventListener('pointermove',e=>{const c=e.target.closest('.work');if(!c||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',`${((e.clientX-r.left)/r.width-.5)*10}deg`);c.style.setProperty('--rx',`${-((e.clientY-r.top)/r.height-.5)*10}deg`)});
+grid.addEventListener('pointerout',e=>{const c=e.target.closest('.work');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+/* count up */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;io.unobserve(e.target);dgrid.classList.add('on');
+    dgrid.querySelectorAll('.n').forEach(n=>{const to=+n.textContent,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200);n.textContent=String(Math.round(to*(1-(1-k)**3))).padStart(2,'0');if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}},{threshold:.4});
+  io.observe(dgrid);
+}
 /* hero parallax */
 const stage=document.getElementById('stage');
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
