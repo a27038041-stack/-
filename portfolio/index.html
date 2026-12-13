@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoshi portfolio</title>
-<meta name="claude:search" content="An animated bilingual art portfolio for an artist named Yoshi in Arabic and English showing hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Soft blush pink ground with berry ink, rose and lilac accents and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
+<meta name="claude:search" content="An animated bilingual art portfolio for an artist named Yoshi in Arabic and English showing hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Soft blush pink paper-textured ground with drifting pastel bubbles, a hand-written signature, berry ink, rose and lilac accents and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=El+Messiri:wght@600;700&family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff1f3,#26141f);--ink:light-dark(#3d1a33,#fbe9ef);--soft:light-dark(#7a5470,#d9b8cb);
@@ -17,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .2 0 0 0 0 .35 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
 html[lang=ar] :is(h1,h2,h3,.disp){font-family:"El Messiri","Fraunces",system-ui,sans-serif}
 html[lang=en] [lang=ar],html[lang=ar] [lang=en]{display:none!important}
 img{max-width:100%;display:block}
@@ -27,6 +27,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .band{padding-block:clamp(40px,7vw,110px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 
+/* bubbles */
+.bub{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bub i{position:absolute;border-radius:50%;width:var(--s);aspect-ratio:1;left:var(--x);top:var(--y);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%);animation:drift var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy)) scale(1.15)}}
+/* signature */
+.sig{direction:ltr;unicode-bidi:isolate;display:block;width:min(100%,380px);height:auto;margin:-6px 0 14px;overflow:visible;rotate:-4deg}
+.sig text{font:96px "Great Vibes",cursive;fill:var(--coral);fill-opacity:0;stroke:var(--coral);stroke-width:1.4;stroke-dasharray:900;stroke-dashoffset:900;animation:write 2.6s .9s ease forwards,ink .8s 3.1s forwards}
+.sig path{fill:none;stroke:var(--saffron);stroke-width:3;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:write 1.4s 3s ease forwards}
+@keyframes write{to{stroke-dashoffset:0}}
+@keyframes ink{to{fill-opacity:1;stroke-width:0}}
+@media(prefers-reduced-motion:reduce){.sig text{fill-opacity:1;stroke-dashoffset:0}.sig path{stroke-dashoffset:0}}
 /* progress + nav */
 #prog{position:fixed;inset-block-start:0;inset-inline:0;height:3px;background:var(--coral);transform-origin:var(--o,right);transform:scaleX(0);z-index:60}
 html[dir=ltr] #prog{--o:left}
@@ -152,6 +163,7 @@ dialog::backdrop{background:transparent}
 </style>
 </head>
 <body>
+<div class="bub" id="bub" aria-hidden="true"></div>
 <div id="prog"></div>
 <nav>
   <a class="mark" href="#top"><i>Y</i><span>Yoshi</span></a>
@@ -167,6 +179,7 @@ dialog::backdrop{background:transparent}
   <div>
     <span class="kicker"><b></b><span lang="ar">رسم · كولاج · فوتوشوب</span><span lang="en">Drawing · Collage · Photoshop</span></span>
     <h1 class="disp" id="name" dir="ltr" aria-label="Yoshi"></h1>
+    <svg class="sig" viewBox="0 0 380 130" dir="ltr" aria-hidden="true"><text x="24" y="92" text-anchor="start">Yoshi</text><path d="M30 112 C110 98 190 104 250 108 C290 111 318 100 330 86 C340 72 322 66 316 80 C310 94 336 104 360 96"/></svg>
     <p class="lede"><span lang="ar">فنانة بصرية تجمع بين الرسم اليدوي بالألوان، والكولاج الرقمي، والرسم المتجهي، وتعديل الصور بالفوتوشوب، لصناعة صور تحكي فكرة وتلمس شعوراً.</span><span lang="en">A visual artist working across hand drawing, digital collage, vector illustration and Photoshop manipulation, making images that carry an idea and a feeling.</span></p>
     <div class="cta">
       <a class="btn" href="#work"><span lang="ar">شاهد الأعمال</span><span lang="en">View the work</span> <span aria-hidden="true">↓</span></a>
@@ -270,6 +283,8 @@ let L='ar',filter='all',view=[],cur=0;
 try{L=localStorage.getItem('pf-lang')||'ar'}catch(e){}
 const t=(o,k)=>o[L+(k||'')]??o[k];
 
+/* bubbles */
+document.getElementById('bub').innerHTML=[['#ff8fab',340,'6%','10%'],['#c3a6ec',420,'70%','4%'],['#ffc8a8',300,'80%','55%'],['#ff8fab',260,'12%','68%'],['#c3a6ec',220,'45%','40%'],['#ffc8a8',180,'30%','88%']].map(([c,s,x,y],i)=>`<i style="--c:${c};--s:${s}px;--x:${x};--y:${y};--t:${14+i*3}s;--d:-${i*2}s;--dx:${i%2?-60:70}px;--dy:${i%3?50:-60}px"></i>`).join('');
 /* name cutouts */
 const letters=[['Y','#3d1a33'],['o','#ff8fab'],['s','#c3a6ec','#3d1a33'],['h','#ffc8a8','#3d1a33'],['i','#d4567c']];
 document.getElementById('name').innerHTML=letters.map(([ch,c,tc],i)=>`<span class="cut" aria-hidden="true" style="--c:${c};--t:${tc||'#fff'};--r:${[-4,3,-2,5,-3][i]}deg;--i:${i}">${ch}</span>`).join('');
