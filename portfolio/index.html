@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoshi portfolio</title>
-<meta name="claude:search" content="An animated bilingual art portfolio for an artist named Yoshi in Arabic and English showing washi-taped prints of acrylic paintings, hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Soft blush pink paper-textured ground, a hand-written signature, berry ink, rose and lilac accents and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
+<meta name="claude:search" content="An animated bilingual art portfolio for an artist named Yoshi in Arabic and English showing washi-taped prints of acrylic paintings, hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Deep wine paper-textured ground with champagne gold and rose-gold accents and a hand-written gold signature and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=El+Messiri:wght@600;700&family=Great+Vibes&family=Caveat:wght@600&family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff1f3,#26141f);--ink:light-dark(#3d1a33,#fbe9ef);--soft:light-dark(#7a5470,#d9b8cb);
---card:light-dark(#fffafb,#321b2b);--line:light-dark(#f3d3dc,#4a2a40);
---plum:#3d1a33;--coral:#d4567c;--saffron:#c3a6ec;--violet:#9b6fd6;--ivory:#fff1f3;
+:root{color-scheme:dark;
+--bg:#1a0a14;--ink:#f6e6dc;--soft:#c9a9b1;
+--card:#261120;--line:#42203a;
+--plum:#260d1c;--coral:#e2a091;--saffron:#d8b47a;--violet:#b9507a;--ivory:#f6e6dc;
 --disp:"Fraunces","El Messiri",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .2 0 0 0 0 .35 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
 html[lang=ar] :is(h1,h2,h3,.disp){font-family:"El Messiri","Fraunces",system-ui,sans-serif}
 html[lang=en] [lang=ar],html[lang=ar] [lang=en]{display:none!important}
 img{max-width:100%;display:block}
@@ -29,8 +29,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* signature */
 .sig{direction:ltr;unicode-bidi:isolate;display:block;width:min(100%,380px);height:auto;margin:-6px 0 14px;overflow:visible;rotate:-4deg}
-.sig text{font:96px "Great Vibes",cursive;fill:var(--coral);fill-opacity:0;stroke:var(--coral);stroke-width:1.4;stroke-dasharray:900;stroke-dashoffset:900;animation:write 2.6s .9s ease forwards,ink .8s 3.1s forwards}
-.sig path{fill:none;stroke:var(--saffron);stroke-width:3;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:write 1.4s 3s ease forwards}
+.sig text{font:96px "Great Vibes",cursive;fill:url(#gold);fill-opacity:0;stroke:url(#gold);stroke-width:1.4;stroke-dasharray:900;stroke-dashoffset:900;animation:write 2.6s .9s ease forwards,ink .8s 3.1s forwards}
+.sig path{fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:write 1.4s 3s ease forwards}
 @keyframes write{to{stroke-dashoffset:0}}
 @keyframes ink{to{fill-opacity:1;stroke-width:0}}
 @media(prefers-reduced-motion:reduce){.sig text{fill-opacity:1;stroke-dashoffset:0}.sig path{stroke-dashoffset:0}}
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 html[dir=ltr] #prog{--o:left}
 nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .mark{font:800 22px/1 var(--disp);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark i{width:30px;height:30px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.mark i{width:30px;height:30px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#1a0a14;font-style:normal;font-size:15px}
 nav .links{display:flex;gap:22px;margin-inline-start:auto}
 nav .links a{text-decoration:none;font-weight:500;position:relative}
 nav .links a::after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:2px;background:var(--coral);transform:scaleX(0);transition:transform .3s}
@@ -56,22 +56,22 @@ nav .links a:hover::after{transform:scaleX(1)}
 @keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
 h1{margin:14px 0 18px;justify-content:flex-start;font-size:clamp(64px,13vw,168px);line-height:.95;font-weight:800;display:flex;flex-wrap:wrap;gap:.04em}
 html[dir=rtl] h1{justify-content:flex-end}
-h1 .cut{display:inline-block;padding:.02em .1em .06em;background:var(--c);color:var(--t,#fff);transform:rotate(var(--r));animation:drop .9s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*90ms + 150ms);box-shadow:0 6px 0 rgb(61 26 51/.12);border-radius:16px;font-style:italic}
+h1 .cut{display:inline-block;padding:.02em .1em .06em;background:var(--c);color:var(--t,#fff);transform:rotate(var(--r));animation:drop .9s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*90ms + 150ms);box-shadow:0 6px 0 rgb(0 0 0/.35);border-radius:16px;font-style:italic}
 @keyframes drop{from{transform:translateY(-60px) rotate(calc(var(--r)*-4));opacity:0}}
 .lede{font-size:clamp(17px,1.6vw,20px);max-width:34em;color:var(--soft);margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border:0;transition:transform .25s,background .25s}
-.btn:hover{transform:translateY(-3px);background:var(--coral);color:#fff}
+.btn:hover{transform:translateY(-3px);background:var(--coral);color:#1a0a14}
 .btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
-.btn.ghost:hover{background:var(--saffron);border-color:var(--saffron);color:#3d1a33}
+.btn.ghost:hover{background:var(--saffron);border-color:var(--saffron);color:#1a0a14}
 
 .stage{position:relative;overflow:visible;contain:layout;aspect-ratio:1/1.02;max-height:78vh;width:100%;margin-inline:auto}
-.stage .sun{position:absolute;inset:12% 10% 14% 12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc8dd,#ff8fab)}
+.stage .sun{position:absolute;inset:12% 10% 14% 12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9a3360,#3a0f26 75%)}
 .stage .ring{position:absolute;inset:4% 2% 4% 4%;border-radius:50%;border:3px dotted var(--saffron);animation:spin 60s linear infinite}
 .stage .spk{position:absolute;z-index:6;color:var(--coral);font-size:34px;animation:twk 3s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes twk{50%{transform:scale(.5) rotate(45deg);opacity:.4}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.stage figure{position:absolute;margin:0;width:44%;background:#fff;padding:8px 8px 26px;box-shadow:0 24px 50px -18px rgb(61 26 51/.55);transform:translate(var(--x,0),var(--y,0)) rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:float 7s ease-in-out infinite;animation-delay:var(--d)}
+.stage figure{position:absolute;margin:0;width:44%;padding:0;box-shadow:0 30px 60px -18px rgb(0 0 0/.75);transform:translate(var(--x,0),var(--y,0)) rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:float 7s ease-in-out infinite;animation-delay:var(--d)}
 .stage figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
 .stage figure::before{content:"";position:absolute;top:-12px;left:50%;width:74px;height:24px;translate:-50% 0;background:color-mix(in srgb,var(--saffron) 70%,transparent);rotate:-3deg}
 @keyframes float{50%{translate:0 -12px}}
@@ -97,14 +97,14 @@ h2{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0}
 @keyframes rise{from{transform:translateY(30px);opacity:0}}
 .work.hide{display:none}
 .work::before{content:"";position:absolute;z-index:3;top:-13px;left:50%;width:96px;height:28px;translate:-50% 0;rotate:var(--tr,-4deg);background:var(--tape);opacity:.88;box-shadow:0 1px 2px rgb(0 0 0/.08);transition:rotate .5s,translate .5s;-webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0)}
-.work:nth-child(4n+1){--tape:repeating-linear-gradient(45deg,#ff8fab 0 7px,#ffb3c6 7px 14px)}
-.work:nth-child(4n+2){--tape:radial-gradient(circle,#fff 2.5px,transparent 3px) 0 0/11px 11px,#c3a6ec;--tr:5deg}
-.work:nth-child(4n+3){--tape:repeating-linear-gradient(90deg,#ffc8a8 0 9px,#ffdcc6 9px 18px);--tr:-2deg}
-.work:nth-child(4n){--tape:radial-gradient(circle,#ff8fab 2.5px,transparent 3px) 0 0/12px 12px,#fff1f3;--tr:3deg}
+.work:nth-child(4n+1){--tape:repeating-linear-gradient(45deg,#e2a091 0 7px,#f0c2b6 7px 14px)}
+.work:nth-child(4n+2){--tape:radial-gradient(circle,#f3d9a4 2.5px,transparent 3px) 0 0/11px 11px,#8c2a52;--tr:5deg}
+.work:nth-child(4n+3){--tape:repeating-linear-gradient(90deg,#d8b47a 0 9px,#ecd3a3 9px 18px);--tr:-2deg}
+.work:nth-child(4n){--tape:radial-gradient(circle,#b9507a 2.5px,transparent 3px) 0 0/12px 12px,#f6e6dc;--tr:3deg}
 .work:hover{rotate:0deg;transform:translateY(-10px) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .work:hover::before{translate:-50% -5px;rotate:0deg}
-.ph{overflow:hidden;position:relative;border-radius:4px;box-shadow:0 18px 34px -20px rgb(61 26 51/.5);transition:box-shadow .5s}
-.work:hover .ph{box-shadow:0 40px 60px -28px rgb(61 26 51/.6)}
+.ph{overflow:hidden;position:relative;border-radius:4px;box-shadow:0 18px 34px -20px rgb(0 0 0/.7);transition:box-shadow .5s}
+.work:hover .ph{box-shadow:0 40px 60px -28px rgb(0 0 0/.8)}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgb(255 255 255/.45) 50%,transparent 65%);translate:-100% 0;transition:translate .9s}
 .work:hover .ph::after{translate:100% 0}
 .work img{width:100%;height:auto;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -112,20 +112,20 @@ h2{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0}
 .work figcaption{padding:14px 4px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .work h3{margin:0;font:30px/1.1 "Caveat",cursive;color:var(--ink)}
 html[lang=ar] .work h3{font:700 24px/1.4 "Aref Ruqaa","El Messiri",serif}
-.work small{font-size:13px;white-space:nowrap;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,#fff);color:#3d1a33;rotate:-3deg}
+.work small{font-size:13px;white-space:nowrap;padding:3px 10px;border-radius:99px;background:var(--c);color:#1a0a14;rotate:-3deg}
 .work button{all:unset;position:absolute;inset:0;cursor:zoom-in;z-index:4}
 .work button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
 
 /* disciplines */
 .disc{background:var(--plum);color:var(--ivory)}
 .disc h2{color:var(--ivory)}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;background:#5a2e4c;border:2px solid #5a2e4c;margin-top:32px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;background:#4a1f38;border:2px solid #4a1f38;margin-top:32px}
 .dgrid article{background:var(--plum);padding:28px 24px 30px;transition:background .35s}
-.dgrid article:hover{background:#4a2140}
+.dgrid article:hover{background:#34122a}
 .dgrid .n{font:800 clamp(56px,7vw,84px)/1 var(--disp);color:var(--c)}
 .dgrid h3{margin:12px 0 8px;font-size:21px}
-.dgrid p{margin:0;color:#efd0dc}
-.dgrid .bar{height:6px;background:#5a2e4c;margin-top:18px;border-radius:9px;overflow:hidden}
+.dgrid p{margin:0;color:#d9bfc6}
+.dgrid .bar{height:6px;background:#4a1f38;margin-top:18px;border-radius:9px;overflow:hidden}
 .dgrid .bar i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
 
 /* about */
@@ -133,19 +133,19 @@ html[lang=ar] .work h3{font:700 24px/1.4 "Aref Ruqaa","El Messiri",serif}
 @media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
 .portrait{position:relative;aspect-ratio:4/5;border-radius:50% 50% 8px 8px;overflow:hidden;background:var(--saffron)}
 .portrait img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
-.portrait .tag{position:absolute;inset-block-end:18px;inset-inline-start:18px;background:var(--coral);color:#fff;padding:8px 14px;font-weight:600;rotate:-3deg}
+.portrait .tag{position:absolute;inset-block-end:18px;inset-inline-start:18px;background:var(--saffron);color:#1a0a14;padding:8px 14px;font-weight:600;rotate:-3deg}
 .about p{font-size:17px;max-width:62ch}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
 .tools li{padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:500}
 .note{font-size:13px;color:var(--soft);border-inline-start:3px solid var(--saffron);padding-inline-start:10px;margin-top:20px}
 
 /* contact */
-.contact{background:var(--coral);color:#fff;text-align:center;position:relative;overflow:hidden}
+.contact{background:linear-gradient(135deg,#5e1636,#a83d68);color:#fff;text-align:center;position:relative;overflow:hidden}
 .contact h2{font-size:clamp(40px,7vw,88px);color:#fff}
 .contact p{max-width:34em;margin:16px auto 30px;font-size:18px}
 .contact .links2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.contact a.btn{background:#fff;color:var(--plum)}
-.contact a.btn:hover{background:var(--plum);color:#fff}
+.contact a.btn{background:var(--saffron);color:#1a0a14}
+.contact a.btn:hover{background:var(--ink);color:#1a0a14}
 .contact .dots{position:absolute;width:340px;aspect-ratio:1;border-radius:50%;border:3px dotted rgb(255 255 255/.5);animation:spin 50s linear infinite}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 
@@ -159,7 +159,7 @@ dialog::backdrop{background:transparent}
 @keyframes pop{from{transform:scale(.92);opacity:0}}
 .lb-cap{padding:12px 20px 22px;text-align:center}
 .lb-cap h3{margin:0;font-size:22px}
-.lb-cap p{margin:4px 0 0;color:#efd0dc}
+.lb-cap p{margin:4px 0 0;color:#d9bfc6}
 .lb-btn{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:1.5px solid rgb(255 255 255/.4);background:rgb(255 255 255/.06);font-size:22px}
 .lb-btn:hover{background:var(--coral);border-color:var(--coral)}
 #prev{inset-inline-start:12px}#next{inset-inline-end:12px}
@@ -181,7 +181,7 @@ h1 .cut{animation:drop .9s cubic-bezier(.2,1.4,.4,1) both,sway 3.6s ease-in-out 
 .dgrid.on .bar i{animation:grow 1.3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grow{from{width:0}}
 h2.ul{position:relative;display:inline-block}
-h2.ul::after{content:"";position:absolute;inset-inline:0;bottom:-14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C30 2 50 13 80 7 S140 2 198 8' fill='none' stroke='%23ff8fab' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:var(--o,right)}
+h2.ul::after{content:"";position:absolute;inset-inline:0;bottom:-14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C30 2 50 13 80 7 S140 2 198 8' fill='none' stroke='%23d8b47a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:var(--o,right)}
 html[dir=ltr] h2.ul::after{--o:left}
 @supports(animation-timeline:view()){
   .work{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
@@ -211,7 +211,7 @@ html[dir=ltr] h2.ul::after{--o:left}
   <div>
     <span class="kicker"><b></b><span lang="ar">رسم · كولاج · فوتوشوب</span><span lang="en">Drawing · Collage · Photoshop</span></span>
     <h1 class="disp" id="name" dir="ltr" aria-label="Yoshi"></h1>
-    <svg class="sig" viewBox="0 0 380 130" dir="ltr" aria-hidden="true"><text x="24" y="92" text-anchor="start">Yoshi</text><path d="M30 112 C110 98 190 104 250 108 C290 111 318 100 330 86 C340 72 322 66 316 80 C310 94 336 104 360 96"/></svg>
+    <svg class="sig" viewBox="0 0 380 130" dir="ltr" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dcae"/><stop offset=".5" stop-color="#d8b47a"/><stop offset="1" stop-color="#e2a091"/></linearGradient></defs><text x="24" y="92" text-anchor="start">Yoshi</text><path d="M30 112 C110 98 190 104 250 108 C290 111 318 100 330 86 C340 72 322 66 316 80 C310 94 336 104 360 96"/></svg>
     <p class="lede"><span lang="ar">فنانة بصرية تجمع بين الرسم اليدوي بالألوان، والكولاج الرقمي، والرسم المتجهي، وتعديل الصور بالفوتوشوب، لصناعة صور تحكي فكرة وتلمس شعوراً.</span><span lang="en">A visual artist working across hand drawing, digital collage, vector illustration and Photoshop manipulation, making images that carry an idea and a feeling.</span></p>
     <div class="cta">
       <a class="btn" href="#work"><span lang="ar">شاهد الأعمال</span><span lang="en">View the work</span> <span aria-hidden="true">↓</span></a>
@@ -292,10 +292,10 @@ html[dir=ltr] h2.ul::after{--o:left}
 <script>
 {
 const cats={
-  draw:{ar:'رسم وتلوين',en:'Drawing & painting',c:'#ffc8a8',dar:'لوحات أكريليك، ومشاعر إنسانية بالرصاص والألوان الخشبية مع حروف مرسومة باليد.',den:'Acrylic on canvas, and human emotion in graphite and coloured pencil with hand lettering.'},
-  collage:{ar:'كولاج وبوستر',en:'Collage poster',c:'#ff8fab',dar:'صور وقصاصات وحروف وملمس ورق، تُركَّب في بوستر واحد له رسالة.',den:'Photos, cut-outs, type and paper texture composed into posters with a message.'},
-  vector:{ar:'رسم متجهي',en:'Vector',c:'#c3a6ec',dar:'أشكال نظيفة وظلال طويلة، تصلح للشعارات والأيقونات.',den:'Clean shapes and long shadows, ready for marks and icons.'},
-  photo:{ar:'تعديل صور',en:'Photo manipulation',c:'#9fe0cf',dar:'دمج وتلوين وملمس في الفوتوشوب، لصناعة مشهد جديد من صور حقيقية.',den:'Compositing, recolouring and texture in Photoshop, building new scenes from real photos.'}
+  draw:{ar:'رسم وتلوين',en:'Drawing & painting',c:'#e2a091',dar:'لوحات أكريليك، ومشاعر إنسانية بالرصاص والألوان الخشبية مع حروف مرسومة باليد.',den:'Acrylic on canvas, and human emotion in graphite and coloured pencil with hand lettering.'},
+  collage:{ar:'كولاج وبوستر',en:'Collage poster',c:'#d8b47a',dar:'صور وقصاصات وحروف وملمس ورق، تُركَّب في بوستر واحد له رسالة.',den:'Photos, cut-outs, type and paper texture composed into posters with a message.'},
+  vector:{ar:'رسم متجهي',en:'Vector',c:'#c98bb0',dar:'أشكال نظيفة وظلال طويلة، تصلح للشعارات والأيقونات.',den:'Clean shapes and long shadows, ready for marks and icons.'},
+  photo:{ar:'تعديل صور',en:'Photo manipulation',c:'#f2c7c7',dar:'دمج وتلوين وملمس في الفوتوشوب، لصناعة مشهد جديد من صور حقيقية.',den:'Compositing, recolouring and texture in Photoshop, building new scenes from real photos.'}
 };
 const works=[
   {id:'w3930',w:636,h:900,k:'collage',ar:'الحياة فن',en:'Life Is Art',dar:'كولاج بحروف مقصوصة وتمثال وأدوات رسم',den:'Cut-out letters, a classical bust and painting tools'},
@@ -320,7 +320,7 @@ try{L=localStorage.getItem('pf-lang')||'ar'}catch(e){}
 const t=(o,k)=>o[L+(k||'')]??o[k];
 
 /* name cutouts */
-const letters=[['Y','#3d1a33'],['o','#ff8fab'],['s','#c3a6ec','#3d1a33'],['h','#ffc8a8','#3d1a33'],['i','#d4567c']];
+const letters=[['Y','#6d1d40','#f6e6dc'],['o','#e2a091','#1a0a14'],['s','#d8b47a','#1a0a14'],['h','#f6e6dc','#6d1d40'],['i','#b9507a','#f6e6dc']];
 document.getElementById('name').innerHTML=letters.map(([ch,c,tc],i)=>`<span class="cut" aria-hidden="true" style="--c:${c};--t:${tc||'#fff'};--r:${[-4,3,-2,5,-3][i]}deg;--i:${i}">${ch}</span>`).join('');
 
 
