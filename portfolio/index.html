@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoshi portfolio</title>
-<meta name="claude:search" content="An animated bilingual art portfolio for an artist named Yoshi in Arabic and English showing acrylic paintings, hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Soft blush pink paper-textured ground, a hand-written signature, berry ink, rose and lilac accents and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
+<meta name="claude:search" content="An animated bilingual art portfolio for an artist named Yoshi in Arabic and English showing pinned, washi-taped prints of acrylic paintings, hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Soft blush pink paper-textured ground, a hand-written signature, berry ink, rose and lilac accents and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=El+Messiri:wght@600;700&family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=El+Messiri:wght@600;700&family=Great+Vibes&family=Caveat:wght@600&family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff1f3,#26141f);--ink:light-dark(#3d1a33,#fbe9ef);--soft:light-dark(#7a5470,#d9b8cb);
@@ -92,18 +92,29 @@ h2{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip[aria-pressed=true] sup{color:var(--saffron)}
 
-.grid{columns:3 280px;column-gap:20px}
-.work{break-inside:avoid;margin:0 0 20px;position:relative;cursor:zoom-in;border-radius:6px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,opacity .4s;animation:rise .7s both;animation-delay:calc(var(--i)*60ms)}
+.grid{columns:3 280px;column-gap:34px;padding-top:16px}
+.work{break-inside:avoid;margin:0 0 44px;position:relative;cursor:zoom-in;background:#fff;padding:12px 12px 0;box-shadow:0 1px 2px rgb(61 26 51/.08),0 18px 34px -22px rgb(61 26 51/.45);rotate:var(--rot,0deg);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,rotate .5s cubic-bezier(.2,1.4,.4,1);animation:rise .7s both;animation-delay:calc(var(--i)*60ms)}
+:root[data-theme=dark] .work,.work{color:#3d1a33}
 @keyframes rise{from{transform:translateY(30px);opacity:0}}
 .work.hide{display:none}
-.work:hover{transform:translateY(-6px) rotate(var(--tilt,0deg));box-shadow:0 30px 50px -24px rgb(61 26 51/.5)}
-.work img{width:100%;height:auto;transition:transform .8s}
-.work:hover img{transform:scale(1.04)}
-.work figcaption{padding:14px 16px 16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.work h3{margin:0;font-size:18px;line-height:1.3}
-.work small{color:var(--soft);font-size:13px;white-space:nowrap}
-.work button{all:unset;position:absolute;inset:0;cursor:zoom-in}
-.work button:focus-visible{outline:3px solid var(--saffron);outline-offset:-3px}
+.work::before{content:"";position:absolute;z-index:3;top:-13px;left:50%;width:96px;height:28px;translate:-50% 0;rotate:var(--tr,-4deg);background:var(--tape);opacity:.88;box-shadow:0 1px 2px rgb(0 0 0/.08);transition:rotate .5s,translate .5s;-webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0)}
+.work:nth-child(4n+1){--tape:repeating-linear-gradient(45deg,#ff8fab 0 7px,#ffb3c6 7px 14px)}
+.work:nth-child(4n+2){--tape:radial-gradient(circle,#fff 2.5px,transparent 3px) 0 0/11px 11px,#c3a6ec;--tr:5deg}
+.work:nth-child(4n+3){--tape:repeating-linear-gradient(90deg,#ffc8a8 0 9px,#ffdcc6 9px 18px);--tr:-2deg}
+.work:nth-child(4n){--tape:radial-gradient(circle,#ff8fab 2.5px,transparent 3px) 0 0/12px 12px,#fff1f3;--tr:3deg}
+.work:hover{rotate:0deg;transform:translateY(-10px) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 2px 4px rgb(61 26 51/.08),0 40px 60px -28px rgb(61 26 51/.55)}
+.work:hover::before{translate:-50% -5px;rotate:0deg}
+.ph{overflow:hidden;position:relative}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgb(255 255 255/.45) 50%,transparent 65%);translate:-100% 0;transition:translate .9s}
+.work:hover .ph::after{translate:100% 0}
+.work img{width:100%;height:auto;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.work:hover img{transform:scale(1.05)}
+.work figcaption{padding:14px 4px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.work h3{margin:0;font:30px/1.1 "Caveat",cursive;color:#3d1a33}
+html[lang=ar] .work h3{font:700 24px/1.4 "Aref Ruqaa","El Messiri",serif}
+.work small{font-size:13px;white-space:nowrap;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,#fff);color:#3d1a33;rotate:-3deg}
+.work button{all:unset;position:absolute;inset:0;cursor:zoom-in;z-index:4}
+.work button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
 
 /* disciplines */
 .disc{background:var(--plum);color:var(--ivory)}
@@ -318,7 +329,7 @@ function render(){
   html.lang=L;html.dir=L==='ar'?'rtl':'ltr';
     const count=k=>works.filter(x=>k==='all'||x.k===k).length;
   chips.innerHTML=[['all',{ar:'الكل',en:'All'}],...Object.entries(cats)].map(([k,o])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===filter}">${o[L]}<sup>${count(k)}</sup></button>`).join('');
-  grid.innerHTML=works.map((x,i)=>`<figure class="work${filter!=='all'&&x.k!==filter?' hide':''}" style="--i:${i};--tilt:${i%2?1:-1}deg;--t0:${i%2?3:-3}deg"><img src="img/${x.id}-s.webp" alt="${x[L]}" loading="lazy" width="${x.w}" height="${x.h}"><figcaption><h3>${x[L]}</h3><small>${cats[x.k][L]}</small></figcaption><button type="button" data-i="${i}" aria-label="${x[L]}"></button></figure>`).join('');
+  grid.innerHTML=works.map((x,i)=>`<figure class="work${filter!=='all'&&x.k!==filter?' hide':''}" style="--i:${i};--rot:${[-2.2,1.6,-1,2.4,-1.8,1.2][i%6]}deg;--t0:${i%2?4:-4}deg;--c:${cats[x.k].c}"><div class="ph"><img src="img/${x.id}-s.webp" alt="${x[L]}" loading="lazy" width="${x.w}" height="${x.h}"></div><figcaption><h3>${x[L]}</h3><small>${cats[x.k][L]}</small></figcaption><button type="button" data-i="${i}" aria-label="${x[L]}"></button></figure>`).join('');
   dgrid.innerHTML=Object.values(cats).map(o=>{const n=works.filter(x=>cats[x.k]===o).length;return `<article style="--c:${o.c}"><div class="n">${String(n).padStart(2,'0')}</div><h3>${o[L]}</h3><p>${L==='ar'?o.dar:o.den}</p><div class="bar"><i style="--w:${n/works.length*100}%"></i></div></article>`}).join('');
   document.title=L==='ar'?'بورتفوليو يوشي':'Yoshi portfolio';
 }
