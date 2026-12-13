@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoshi portfolio</title>
-<meta name="claude:search" content="An animated bilingual art portfolio for an artist named Yoshi in Arabic and English showing hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Soft blush pink paper-textured ground, a hand-written signature, berry ink, rose and lilac accents and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
+<meta name="claude:search" content="An animated bilingual art portfolio for an artist named Yoshi in Arabic and English showing acrylic paintings, hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Soft blush pink paper-textured ground, a hand-written signature, berry ink, rose and lilac accents and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=El+Messiri:wght@600;700&family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -218,6 +218,7 @@ dialog::backdrop{background:transparent}
       <li>Adobe Photoshop</li>
       <li><span lang="ar">كولاج رقمي</span><span lang="en">Digital collage</span></li>
       <li><span lang="ar">رسم متجهي</span><span lang="en">Vector illustration</span></li>
+      <li><span lang="ar">ألوان أكريليك</span><span lang="en">Acrylic paint</span></li>
       <li><span lang="ar">ألوان خشبية ورصاص</span><span lang="en">Coloured pencil &amp; graphite</span></li>
       <li><span lang="ar">تصميم بوسترات</span><span lang="en">Poster design</span></li>
       <li><span lang="ar">تايبوغرافي</span><span lang="en">Typography</span></li>
@@ -254,14 +255,16 @@ dialog::backdrop{background:transparent}
 <script>
 {
 const cats={
-  draw:{ar:'رسم يدوي',en:'Hand drawing',c:'#ffc8a8',dar:'مشاعر إنسانية بالرصاص والألوان الخشبية، بحروف مرسومة تصبح جزءاً من الفكرة.',den:'Human emotion in graphite and coloured pencil, with hand lettering that becomes part of the idea.'},
+  draw:{ar:'رسم وتلوين',en:'Drawing & painting',c:'#ffc8a8',dar:'لوحات أكريليك، ومشاعر إنسانية بالرصاص والألوان الخشبية مع حروف مرسومة باليد.',den:'Acrylic on canvas, and human emotion in graphite and coloured pencil with hand lettering.'},
   collage:{ar:'كولاج وبوستر',en:'Collage poster',c:'#ff8fab',dar:'صور وقصاصات وحروف وملمس ورق، تُركَّب في بوستر واحد له رسالة.',den:'Photos, cut-outs, type and paper texture composed into posters with a message.'},
   vector:{ar:'رسم متجهي',en:'Vector',c:'#c3a6ec',dar:'أشكال نظيفة وظلال طويلة، تصلح للشعارات والأيقونات.',den:'Clean shapes and long shadows, ready for marks and icons.'},
   photo:{ar:'تعديل صور',en:'Photo manipulation',c:'#9fe0cf',dar:'دمج وتلوين وملمس في الفوتوشوب، لصناعة مشهد جديد من صور حقيقية.',den:'Compositing, recolouring and texture in Photoshop, building new scenes from real photos.'}
 };
 const works=[
   {id:'w3930',w:636,h:900,k:'collage',ar:'الحياة فن',en:'Life Is Art',dar:'كولاج بحروف مقصوصة وتمثال وأدوات رسم',den:'Cut-out letters, a classical bust and painting tools'},
+  {id:'wtiger',w:900,h:822,k:'draw',ar:'النمر',en:'The Tiger',dar:'أكريليك على قماش، 2024',den:'Acrylic on canvas, 2024'},
   {id:'w3931',w:675,h:900,k:'draw',ar:'كبت المشاعر',en:'Emotional Suppression',dar:'رصاص وألوان خشبية',den:'Graphite and coloured pencil'},
+  {id:'w3934',w:632,h:900,k:'vector',ar:'القطة',en:'The Cat',dar:'رسم متجهي بأشكال هندسية وملمس حبيبي',den:'Geometric vector with grain texture'},
   {id:'w3920',w:514,h:900,k:'photo',ar:'بورتريه على ورق مجعّد',en:'Crumpled Portrait',dar:'دمج ملمس ورق مجعّد مع صورة شخصية',den:'Portrait blended with a crumpled paper texture'},
   {id:'w3928',w:636,h:900,k:'collage',ar:'كل شيء يبدأ بفكرة',en:'Everything Begins With an Idea',dar:'بوستر كولاج على خلفية ليلية',den:'Collage poster on a night ground'},
   {id:'w3927',w:900,h:900,k:'vector',ar:'الطائر',en:'The Bird',dar:'رسم متجهي بتدرّجات دافئة',den:'Vector illustration in warm gradients'},
@@ -271,6 +274,7 @@ const works=[
   {id:'w3929',w:636,h:900,k:'collage',ar:'الورود تجلب الجمال',en:'Roses Bring Beauty',dar:'كولاج يدين وإطار وزهرة',den:'Hands, frame and bloom collage'},
   {id:'w3924',w:636,h:900,k:'vector',ar:'هلال الليل',en:'Night Crescent',dar:'شعار متجهي بظل طويل',den:'Vector emblem with a long shadow'},
   {id:'w3933',w:675,h:900,k:'draw',ar:'إرهاق',en:'Exhaustion',dar:'ألوان خشبية: لا وقت للنوم',den:'Coloured pencil: no time for sleep'},
+  {id:'w3922',w:900,h:506,k:'photo',ar:'الأرض في السديم',en:'Earth in the Nebula',dar:'دمج صور فضائية في الفوتوشوب',den:'Space composite in Photoshop'},
   {id:'w3923',w:900,h:637,k:'photo',ar:'عابر الصحراء',en:'Desert Wanderer',dar:'دمج صور في مشهد صحراوي',den:'Composited desert scene'}
 ];
 const html=document.documentElement;
