@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baraa portfolio</title>
+<meta name="claude:search" content="An animated bilingual art portfolio in Arabic and English showing hand drawings, digital collage posters, vector illustrations and Photoshop photo manipulation. Visitors filter the gallery by discipline and open each piece in a full-screen viewer. Warm ivory gallery wall with plum ink, coral and saffron accents and paper-cutout lettering. Also known as a design portfolio, art showcase or creative CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5efe6,#16111f);--ink:light-dark(#1d1528,#f3ece2);--soft:light-dark(#5d5168,#b9aec4);
+--card:light-dark(#fffaf3,#211a2c);--line:light-dark(#e4d9ca,#342a42);
+--plum:#1d1528;--coral:#e5484d;--saffron:#f2b630;--violet:#7b3fa0;--ivory:#f5efe6;
+--disp:"Syne","Reem Kufi",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
+html[lang=ar] :is(h1,h2,h3,.disp){font-family:"Reem Kufi","Syne",system-ui,sans-serif}
+html[lang=en] [lang=ar],html[lang=ar] [lang=en]{display:none!important}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.band{padding-block:clamp(40px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* progress + nav */
+#prog{position:fixed;inset-block-start:0;inset-inline:0;height:3px;background:var(--coral);transform-origin:var(--o,right);transform:scaleX(0);z-index:60}
+html[dir=ltr] #prog{--o:left}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font:800 22px/1 var(--disp);text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:30px;height:30px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+nav .links{display:flex;gap:22px;margin-inline-start:auto}
+nav .links a{text-decoration:none;font-weight:500;position:relative}
+nav .links a::after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:2px;background:var(--coral);transform:scaleX(0);transition:transform .3s}
+nav .links a:hover::after{transform:scaleX(1)}
+#lang{min-height:44px;min-width:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--ink);background:none;font-weight:600}
+#lang:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:640px){nav .links{display:none}#lang{margin-inline-start:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(88vh,860px);padding-block:clamp(32px,5vw,72px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-weight:600;color:var(--soft)}
+.kicker b{width:10px;height:10px;border-radius:50%;background:var(--saffron);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+h1{margin:14px 0 18px;justify-content:flex-start;font-size:clamp(64px,13vw,168px);line-height:.95;font-weight:800;display:flex;flex-wrap:wrap;gap:.04em}
+html[dir=rtl] h1{justify-content:flex-end}
+h1 .cut{display:inline-block;padding:.02em .1em .06em;background:var(--c);color:var(--t,#fff);transform:rotate(var(--r));animation:drop .9s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*90ms + 150ms);box-shadow:0 6px 0 rgb(0 0 0/.12)}
+@keyframes drop{from{transform:translateY(-60px) rotate(calc(var(--r)*-4));opacity:0}}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:34em;color:var(--soft);margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border:0;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px);background:var(--coral);color:#fff}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--saffron);border-color:var(--saffron);color:#1d1528}
+
+.stage{position:relative;overflow:visible;contain:layout;aspect-ratio:1/1.02;max-height:78vh;width:100%;margin-inline:auto}
+.stage .sun{position:absolute;inset:12% 10% 14% 12%;border-radius:50%;background:var(--coral)}
+.stage .ring{position:absolute;inset:4% 2% 4% 4%;border-radius:50%;border:3px dotted var(--saffron);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage figure{position:absolute;margin:0;width:44%;background:#fff;padding:8px 8px 26px;box-shadow:0 24px 50px -18px rgb(29 21 40/.55);transform:translate(var(--x,0),var(--y,0)) rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:float 7s ease-in-out infinite;animation-delay:var(--d)}
+.stage figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.stage figure::before{content:"";position:absolute;top:-12px;left:50%;width:74px;height:24px;translate:-50% 0;background:color-mix(in srgb,var(--saffron) 70%,transparent);rotate:-3deg}
+@keyframes float{50%{translate:0 -12px}}
+.stage .f1{top:2%;inset-inline-start:4%;--r:-8deg;--d:0s}
+.stage .f2{top:8%;inset-inline-end:2%;--r:6deg;--d:-2s}
+.stage .f3{bottom:0;inset-inline-start:14%;--r:4deg;--d:-4s;z-index:2}
+.stage .f4{bottom:6%;inset-inline-end:8%;--r:-5deg;--d:-1s;width:38%}
+.stage figure:hover{z-index:5;--r:0deg}
+
+/* marquee */
+.marq{background:var(--plum);color:var(--ivory);overflow:hidden;padding-block:18px;border-block:4px solid var(--saffron)}
+.marq .track{display:flex;width:max-content;animation:roll 32s linear infinite}
+html[dir=rtl] .marq .track{animation-name:rollr}
+.marq span{font:700 clamp(22px,3vw,34px)/1 var(--disp);white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:28px}
+.marq span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--coral)}
+@keyframes roll{to{transform:translateX(-50%)}}
+@keyframes rollr{to{transform:translateX(50%)}}
+
+/* sections */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:32px}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0}
+.head p{margin:8px 0 0;color:var(--soft);max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:500;transition:.25s}
+.chip sup{font-size:12px;color:var(--soft);margin-inline-start:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] sup{color:var(--saffron)}
+
+.grid{columns:3 280px;column-gap:20px}
+.work{break-inside:avoid;margin:0 0 20px;position:relative;cursor:zoom-in;border-radius:6px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,opacity .4s;animation:rise .7s both;animation-delay:calc(var(--i)*60ms)}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.work.hide{display:none}
+.work:hover{transform:translateY(-6px) rotate(var(--tilt,0deg));box-shadow:0 30px 50px -24px rgb(29 21 40/.5)}
+.work img{width:100%;height:auto;transition:transform .8s}
+.work:hover img{transform:scale(1.04)}
+.work figcaption{padding:14px 16px 16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.work h3{margin:0;font-size:18px;line-height:1.3}
+.work small{color:var(--soft);font-size:13px;white-space:nowrap}
+.work button{all:unset;position:absolute;inset:0;cursor:zoom-in}
+.work button:focus-visible{outline:3px solid var(--saffron);outline-offset:-3px}
+
+/* disciplines */
+.disc{background:var(--plum);color:var(--ivory)}
+.disc h2{color:var(--ivory)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;background:#3a2e48;border:2px solid #3a2e48;margin-top:32px}
+.dgrid article{background:var(--plum);padding:28px 24px 30px;transition:background .35s}
+.dgrid article:hover{background:#271d36}
+.dgrid .n{font:800 clamp(56px,7vw,84px)/1 var(--disp);color:var(--c)}
+.dgrid h3{margin:12px 0 8px;font-size:21px}
+.dgrid p{margin:0;color:#c9bfd4}
+.dgrid .bar{height:6px;background:#3a2e48;margin-top:18px;border-radius:9px;overflow:hidden}
+.dgrid .bar i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:50% 50% 8px 8px;overflow:hidden;background:var(--saffron)}
+.portrait img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.portrait .tag{position:absolute;inset-block-end:18px;inset-inline-start:18px;background:var(--coral);color:#fff;padding:8px 14px;font-weight:600;rotate:-3deg}
+.about p{font-size:17px;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.tools li{padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:500}
+.note{font-size:13px;color:var(--soft);border-inline-start:3px solid var(--saffron);padding-inline-start:10px;margin-top:20px}
+
+/* contact */
+.contact{background:var(--coral);color:#fff;text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(40px,7vw,88px);color:#fff}
+.contact p{max-width:34em;margin:16px auto 30px;font-size:18px}
+.contact .links2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.contact a.btn{background:#fff;color:var(--plum)}
+.contact a.btn:hover{background:var(--plum);color:#fff}
+.contact .dots{position:absolute;width:340px;aspect-ratio:1;border-radius:50%;border:3px dotted rgb(255 255 255/.5);animation:spin 50s linear infinite}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
+
+/* lightbox */
+dialog{border:0;padding:0;max-width:100vw;max-height:100vh;width:100%;height:100%;background:rgb(16 11 22/.94);color:#f3ece2}
+dialog[open]{display:grid;grid-template-rows:1fr auto;animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+dialog::backdrop{background:transparent}
+.lb-img{display:grid;place-items:center;padding:56px 70px 10px;overflow:hidden}
+.lb-img img{max-height:calc(100vh - 150px);width:auto;object-fit:contain;box-shadow:0 30px 80px rgb(0 0 0/.6);animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.lb-cap{padding:12px 20px 22px;text-align:center}
+.lb-cap h3{margin:0;font-size:22px}
+.lb-cap p{margin:4px 0 0;color:#c9bfd4}
+.lb-btn{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:1.5px solid rgb(255 255 255/.4);background:rgb(255 255 255/.06);font-size:22px}
+.lb-btn:hover{background:var(--coral);border-color:var(--coral)}
+#prev{inset-inline-start:12px}#next{inset-inline-end:12px}
+#close{position:absolute;top:12px;inset-inline-end:12px;width:48px;height:48px;border-radius:50%;border:0;background:rgb(255 255 255/.1);font-size:22px}
+@media(max-width:600px){.lb-img{padding:56px 10px 10px}.lb-btn{top:auto;bottom:14px;translate:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav>
+  <a class="mark" href="#top"><i>B</i><span>Baraa</span></a>
+  <div class="links">
+    <a href="#work"><span lang="ar">الأعمال</span><span lang="en">Work</span></a>
+    <a href="#about"><span lang="ar">عنّي</span><span lang="en">About</span></a>
+    <a href="#contact"><span lang="ar">تواصل</span><span lang="en">Contact</span></a>
+  </div>
+  <button id="lang" type="button" aria-label="Switch language"><span lang="ar">EN</span><span lang="en">عربي</span></button>
+</nav>
+
+<header id="top" class="band wrap hero">
+  <div>
+    <span class="kicker"><b></b><span lang="ar">رسم · كولاج · فوتوشوب</span><span lang="en">Drawing · Collage · Photoshop</span></span>
+    <h1 class="disp" id="name" dir="ltr" aria-label="Baraa"></h1>
+    <p class="lede"><span lang="ar">أعمال بصرية تجمع بين الرسم اليدوي بالألوان، والكولاج الرقمي، والرسم المتجهي، وتعديل الصور بالفوتوشوب، لصناعة صور تحكي فكرة وتلمس شعوراً.</span><span lang="en">Visual work across hand drawing, digital collage, vector illustration and Photoshop manipulation, making images that carry an idea and a feeling.</span></p>
+    <div class="cta">
+      <a class="btn" href="#work"><span lang="ar">شاهد الأعمال</span><span lang="en">View the work</span> <span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="#contact"><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></a>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="ring"></div><div class="sun"></div>
+    <figure class="f1"><img src="img/w3930-s.webp" alt=""></figure>
+    <figure class="f2"><img src="img/w3928-s.webp" alt=""></figure>
+    <figure class="f3"><img src="img/w3926-s.webp" alt=""></figure>
+    <figure class="f4"><img src="img/w3932-s.webp" alt=""></figure>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="work" class="band wrap">
+  <div class="head">
+    <div>
+      <h2><span lang="ar">مختارات من أعمالي</span><span lang="en">Selected work</span></h2>
+      <p><span lang="ar">اضغط على أي عمل لعرضه بالحجم الكامل، واستخدم الأسهم للتنقّل.</span><span lang="en">Open any piece full screen and use the arrow keys to move between them.</span></p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="band disc">
+  <div class="wrap">
+    <h2><span lang="ar">أربعة أساليب، صوت واحد</span><span lang="en">Four disciplines, one voice</span></h2>
+    <div class="dgrid" id="dgrid"></div>
+  </div>
+</section>
+
+<section id="about" class="band wrap about">
+  <div class="portrait"><img src="img/w3930-l.webp" alt="Life Is Art collage" loading="lazy"><span class="tag"><span lang="ar">الحياة فن</span><span lang="en">Life is art</span></span></div>
+  <div>
+    <h2><span lang="ar">عنّي</span><span lang="en">About me</span></h2>
+    <p><span lang="ar">أبدأ كل عمل بفكرة أو شعور، ثم أختار الأداة التي تخدمه: قلم الرصاص والألوان للمشاعر الإنسانية القريبة، والكولاج لدمج الصورة بالحرف والملمس، والرسم المتجهي للأشكال النظيفة والشعارات، والفوتوشوب لصناعة مشاهد لا توجد إلا في الخيال.</span><span lang="en">Every piece starts from an idea or a feeling, then I pick the tool that serves it: pencil and colour for close human emotion, collage to fuse image, type and texture, vector for clean shapes and marks, and Photoshop for scenes that only exist in the imagination.</span></p>
+    <ul class="tools">
+      <li>Adobe Photoshop</li>
+      <li><span lang="ar">كولاج رقمي</span><span lang="en">Digital collage</span></li>
+      <li><span lang="ar">رسم متجهي</span><span lang="en">Vector illustration</span></li>
+      <li><span lang="ar">ألوان خشبية ورصاص</span><span lang="en">Coloured pencil &amp; graphite</span></li>
+      <li><span lang="ar">تصميم بوسترات</span><span lang="en">Poster design</span></li>
+      <li><span lang="ar">تايبوغرافي</span><span lang="en">Typography</span></li>
+    </ul>
+    <p class="note"><span lang="ar">نص تجريبي: أضف هنا دراستك، خبرتك، والبرامج الأخرى التي تستخدمها.</span><span lang="en">Sample text: add your studies, experience and any other software you use.</span></p>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="dots" style="top:-120px;inset-inline-start:-90px"></div>
+  <div class="dots" style="bottom:-160px;inset-inline-end:-60px"></div>
+  <div class="wrap">
+    <h2><span lang="ar">لنصنع شيئاً معاً</span><span lang="en">Let’s make something</span></h2>
+    <p><span lang="ar">أرحّب بفرص العمل بدوام كامل، وبمشاريع التصميم والرسم الحرّة.</span><span lang="en">Open to full-time roles and freelance design and illustration projects.</span></p>
+    <div class="links2">
+      <a class="btn" href="mailto:your@email.com">your@email.com</a>
+      <a class="btn" href="https://www.behance.net/">Behance</a>
+      <a class="btn" href="https://www.instagram.com/">Instagram</a>
+    </div>
+    <p class="note" style="color:#fff;border-color:#fff;display:inline-block;margin-top:24px"><span lang="ar">ضع بريدك وروابط حساباتك هنا</span><span lang="en">Put your email and profile links here</span></p>
+  </div>
+</section>
+
+<footer><span>© 2026 Baraa</span><span lang="ar">جميع الأعمال من إنتاجي</span><span lang="en">All work by the artist</span></footer>
+
+<dialog id="lb" aria-label="Artwork viewer">
+  <div class="lb-img"><img id="lbimg" alt=""></div>
+  <div class="lb-cap"><h3 id="lbt"></h3><p id="lbc"></p></div>
+  <button class="lb-btn" id="prev" type="button" aria-label="Previous">‹</button>
+  <button class="lb-btn" id="next" type="button" aria-label="Next">›</button>
+  <button id="close" type="button" aria-label="Close">✕</button>
+</dialog>
+
+<script>
+{
+const cats={
+  draw:{ar:'رسم يدوي',en:'Hand drawing',c:'#f2b630',dar:'مشاعر إنسانية بالرصاص والألوان الخشبية، بحروف مرسومة تصبح جزءاً من الفكرة.',den:'Human emotion in graphite and coloured pencil, with hand lettering that becomes part of the idea.'},
+  collage:{ar:'كولاج وبوستر',en:'Collage poster',c:'#e5484d',dar:'صور وقصاصات وحروف وملمس ورق، تُركَّب في بوستر واحد له رسالة.',den:'Photos, cut-outs, type and paper texture composed into posters with a message.'},
+  vector:{ar:'رسم متجهي',en:'Vector',c:'#8fc4f5',dar:'أشكال نظيفة وظلال طويلة، تصلح للشعارات والأيقونات.',den:'Clean shapes and long shadows, ready for marks and icons.'},
+  photo:{ar:'تعديل صور',en:'Photo manipulation',c:'#b07ad6',dar:'دمج وتلوين وملمس في الفوتوشوب، لصناعة مشهد جديد من صور حقيقية.',den:'Compositing, recolouring and texture in Photoshop, building new scenes from real photos.'}
+};
+const works=[
+  {id:'w3930',w:636,h:900,k:'collage',ar:'الحياة فن',en:'Life Is Art',dar:'كولاج بحروف مقصوصة وتمثال وأدوات رسم',den:'Cut-out letters, a classical bust and painting tools'},
+  {id:'w3931',w:675,h:900,k:'draw',ar:'كبت المشاعر',en:'Emotional Suppression',dar:'رصاص وألوان خشبية',den:'Graphite and coloured pencil'},
+  {id:'w3920',w:514,h:900,k:'photo',ar:'بورتريه على ورق مجعّد',en:'Crumpled Portrait',dar:'دمج ملمس ورق مجعّد مع صورة شخصية',den:'Portrait blended with a crumpled paper texture'},
+  {id:'w3928',w:636,h:900,k:'collage',ar:'كل شيء يبدأ بفكرة',en:'Everything Begins With an Idea',dar:'بوستر كولاج على خلفية ليلية',den:'Collage poster on a night ground'},
+  {id:'w3927',w:900,h:900,k:'vector',ar:'الطائر',en:'The Bird',dar:'رسم متجهي بتدرّجات دافئة',den:'Vector illustration in warm gradients'},
+  {id:'w3932',w:675,h:900,k:'draw',ar:'أحبك إلى القمر والعودة',en:'Love You to the Moon & Back',dar:'حروف مرسومة باليد وشخصية',den:'Hand lettering with a figure'},
+  {id:'w3926',w:636,h:900,k:'collage',ar:'الجمال يزهر من الداخل',en:'Beauty Blooms From Within',dar:'كولاج بورتريه وزهور',den:'Portrait and flower collage'},
+  {id:'w3921',w:736,h:736,k:'photo',ar:'الرمّانة البنفسجية',en:'Violet Pomegranate',dar:'إعادة تلوين وإضاءة في الفوتوشوب',den:'Recolour and relight in Photoshop'},
+  {id:'w3929',w:636,h:900,k:'collage',ar:'الورود تجلب الجمال',en:'Roses Bring Beauty',dar:'كولاج يدين وإطار وزهرة',den:'Hands, frame and bloom collage'},
+  {id:'w3924',w:636,h:900,k:'vector',ar:'هلال الليل',en:'Night Crescent',dar:'شعار متجهي بظل طويل',den:'Vector emblem with a long shadow'},
+  {id:'w3933',w:675,h:900,k:'draw',ar:'إرهاق',en:'Exhaustion',dar:'ألوان خشبية: لا وقت للنوم',den:'Coloured pencil: no time for sleep'},
+  {id:'w3923',w:900,h:637,k:'photo',ar:'عابر الصحراء',en:'Desert Wanderer',dar:'دمج صور في مشهد صحراوي',den:'Composited desert scene'}
+];
+const html=document.documentElement;
+let L='ar',filter='all',view=[],cur=0;
+try{L=localStorage.getItem('pf-lang')||'ar'}catch(e){}
+const t=(o,k)=>o[L+(k||'')]??o[k];
+
+/* name cutouts */
+const letters=[['B','#1d1528'],['a','#e5484d'],['r','#f2b630','#1d1528'],['a','#7b3fa0'],['a','#fffaf3','#1d1528']];
+document.getElementById('name').innerHTML=letters.map(([ch,c,tc],i)=>`<span class="cut" aria-hidden="true" style="--c:${c};--t:${tc||'#fff'};--r:${[-4,3,-2,5,-3][i]}deg;--i:${i}">${ch}</span>`).join('');
+
+/* marquee */
+const words={ar:['رسم يدوي','كولاج','فوتوشوب','رسم متجهي','تصميم بوسترات','تايبوغرافي'],en:['Hand drawing','Collage','Photoshop','Vector','Poster design','Typography']};
+const track=document.getElementById('track');
+
+const grid=document.getElementById('grid'),chips=document.getElementById('chips'),dgrid=document.getElementById('dgrid');
+function render(){
+  html.lang=L;html.dir=L==='ar'?'rtl':'ltr';
+  const w=words[L].map(x=>`<span>${x}</span>`).join('');track.innerHTML=w+w+w+w;
+  const count=k=>works.filter(x=>k==='all'||x.k===k).length;
+  chips.innerHTML=[['all',{ar:'الكل',en:'All'}],...Object.entries(cats)].map(([k,o])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===filter}">${o[L]}<sup>${count(k)}</sup></button>`).join('');
+  grid.innerHTML=works.map((x,i)=>`<figure class="work${filter!=='all'&&x.k!==filter?' hide':''}" style="--i:${i};--tilt:${i%2?1:-1}deg"><img src="img/${x.id}-s.webp" alt="${x[L]}" loading="lazy" width="${x.w}" height="${x.h}"><figcaption><h3>${x[L]}</h3><small>${cats[x.k][L]}</small></figcaption><button type="button" data-i="${i}" aria-label="${x[L]}"></button></figure>`).join('');
+  dgrid.innerHTML=Object.values(cats).map(o=>{const n=works.filter(x=>cats[x.k]===o).length;return `<article style="--c:${o.c}"><div class="n">${String(n).padStart(2,'0')}</div><h3>${o[L]}</h3><p>${L==='ar'?o.dar:o.den}</p><div class="bar"><i style="--w:${n/works.length*100}%"></i></div></article>`}).join('');
+  document.title=L==='ar'?'بورتفوليو براء':'Baraa portfolio';
+}
+render();
+
+document.getElementById('lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('pf-lang',L)}catch(e){}render()};
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.k;render()};
+
+/* lightbox */
+const lb=document.getElementById('lb'),img=document.getElementById('lbimg');
+function show(i){
+  view=works.filter(x=>filter==='all'||x.k===filter);
+  cur=(i+view.length)%view.length;const x=view[cur];
+  img.src=`img/${x.id}-l.webp`;img.alt=x[L];
+  img.style.animation='none';img.offsetWidth;img.style.animation='';
+  document.getElementById('lbt').textContent=x[L];
+  document.getElementById('lbc').textContent=cats[x.k][L]+' · '+(L==='ar'?x.dar:x.den);
+}
+grid.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const w=works[+b.dataset.i];show(works.filter(x=>filter==='all'||x.k===filter).indexOf(w));lb.showModal()};
+const step=d=>show(cur+(html.dir==='rtl'?-d:d));
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+document.getElementById('close').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-img'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+
+/* scroll progress */
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+
+/* hero parallax */
+const stage=document.getElementById('stage');
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const figs=[...stage.querySelectorAll('figure')];
+  addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;figs.forEach((f,i)=>{const d=(i+1)*9;f.style.setProperty('--x',`${x*d}px`);f.style.setProperty('--y',`${y*d}px`)})});
+}
+}
+</script>
+</body>
+</html>
